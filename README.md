@@ -42,7 +42,3 @@ Health Agent/
                                                                                            │
 [ Outputs & Report ] ◄─────────────────────────────────────────────────────────────────────┘
 ```
-
-## License
-
-MIT — see [LICENSE](LICENSE) for details.
