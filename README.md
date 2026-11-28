@@ -1,4 +1,4 @@
-# LLM Apple Health
+# Apple Health
 
 Use Apple Fitness and Health data together with a local LLM-based AI agent to support your own health. The agent works with cardiovascular data (heart rate variability, respiratory rate, resting heart rate, wrist temperature, blood oxygen saturation) and ECG signals. All data is processed locally, and inference is run with the local language model `smollm2:135m-instruct-q2_K`. Privacy is built in: your personal data never leaves your machine, all computation happens locally, and no data is sent to external servers. The language model compares values against baselines that are defined manually in the code. To get started, download the code, export your own health data using the iPhone Health and Shortcuts apps, and save the files in the project folders.
 
