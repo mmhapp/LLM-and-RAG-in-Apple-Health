@@ -175,7 +175,7 @@ def plot_ecg(measurements: list[EcgMeasurement]) -> None:
 
     for item in measurements:
         figure, axes = plt.subplots(2, 1, figsize=(16, 9))
-        axes[0].plot(item.time, item.signal, color="#d62728", linewidth=0.8)
+        axes[0].plot(item.time, item.signal, color="#d62728", linewidth=1.2) #0.8
         axes[0].plot(item.time[item.rpeaks], item.signal[item.rpeaks], "o", color="black", markersize=4)
         axes[0].set(title=f"Apple Watch EKG ja R-piikit ({item.label})", xlabel="Aika (s)", ylabel="EKG (µV)")
         axes[1].plot(item.heart_rate, "o-", color="#d62728", markersize=3)
