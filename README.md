@@ -19,8 +19,6 @@ Open a terminal in the `Apple Health` folder and run either:
 
 `python health.py ekg`
 
-or
-
 `python health.py cardio`
 
 The ECG plots will open on screen, after which the AI report is printed in the terminal.
@@ -32,18 +30,22 @@ If the local language model `smollm2:135m-instruct-q2_K` is not powerful enough,
 
 ## Data exports from iPhone and Apple Watch
 
-Cardiovascular data from the Shortcuts app (output folder is watch_export/):
+Cardiovascular data from the Shortcuts app, output folder is watch_export/.
 
-* ls: https://www.icloud.com/shortcuts/317436ba008048af9739a60e1fd5ad7d
-* hrv: https://www.icloud.com/shortcuts/ab312e9a1a6f456399615530cf0cef7b
-* spo: https://www.icloud.com/shortcuts/b70ecb5566f04c3e92c783e10f4b1fcf
-* ht: https://www.icloud.com/shortcuts/a5ba727503c3492f8ef56f7246a53512
-* rl: https://www.icloud.com/shortcuts/3915d56e11d6460e8313dd3d698860c6
-* run: https://www.icloud.com/shortcuts/72af7521f9d54277b5c89bf346cebf76
+ls: https://www.icloud.com/shortcuts/317436ba008048af9739a60e1fd5ad7d
 
-ECGs from the Health app (output folder is apple_health_export/):
+hrv: https://www.icloud.com/shortcuts/ab312e9a1a6f456399615530cf0cef7b
 
-* Health App -> Name -> Export All Health Data -> Unzip to the folder apple_health_export/.
+spo: https://www.icloud.com/shortcuts/b70ecb5566f04c3e92c783e10f4b1fcf
+
+ht: https://www.icloud.com/shortcuts/a5ba727503c3492f8ef56f7246a53512
+
+rl: https://www.icloud.com/shortcuts/3915d56e11d6460e8313dd3d698860c6
+run: https://www.icloud.com/shortcuts/72af7521f9d54277b5c89bf346cebf76
+
+ECGs from the Health app, output folder is apple_health_export/.
+
+Health App – Name - Export All Health Data - Unzip to the folder apple_health_export/.
 
 ## Project
 
