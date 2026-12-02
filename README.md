@@ -70,3 +70,83 @@ Health Agent/
                                                                                            │
 [ Outputs & Report ] ◄─────────────────────────────────────────────────────────────────────┘
 ```
+
+!!!
+
+Lisäys: RAG, Vector Database, Deployment, Shipping
+
+**Uusi projekti: RAG + Vector Database**
+
+Koska Docker on jo tehty ML in Medical Imaging -projektiin, vaihdetaan Deployment-ideasta RAG-projektiin. Tämä on sopivan kokoinen, moderni ja täydentää erinomaisesti olemassa olevaa **LLM for Apple Health** -projektia.
+
+### Projektin nimi
+**Health-RAG** (tai `Biosignal-RAG` / `ECG-Knowledge-RAG`)
+
+### Ydinajatus (pidä pienenä)
+Rakenna paikallinen RAG-järjestelmä, joka vastaa kysymyksiin sydänsignaaleista, EKG:stä ja kardiovaskulaarisista mittareista käyttäen:
+- Vector databasea (Chroma / FAISS / LanceDB)
+- Embedding-mallia
+- Paikallista LLM:ää (sama smollm2 tai parempi, jota jo käytät)
+
+### Mitä dataa syötetään vector DB:hen (helppo alku)
+1. Omat projektidokumentit (README.md:t, notebook-yhteenvetoja)
+2. AFib-detection -projektin tulokset + feature-kuvaukset
+3. Muutama avoin EKG-/AFib-guideline tai paperin abstract (PubMed Centralista tai oma tekstitiedosto)
+4. Apple Health -agentin generoimat raportit (jos haluat)
+
+### Minimitoimiva toteutus (1–2 viikkoa)
+```
+Health-RAG/
+├── data/                  # tekstit, joita upotetaan
+├── embeddings/            # Chroma / FAISS persist
+├── app/
+│   ├── ingest.py          # dokumenttien lataus + chunking + embedding
+│   ├── retrieve.py        # similarity search
+│   └── rag_chain.py       # retrieve → prompt → LLM
+├── main.py                # CLI tai FastAPI endpoint
+├── requirements.txt
+└── README.md
+```
+
+**Tekninen stack (pidä kevyenä):**
+- `chromadb` tai `faiss-cpu` + `sentence-transformers` (tai `nomic-embed-text`)
+- `langchain` / `llama-index` (tai ihan oma kevyt pipeline)
+- Paikallinen LLM (Ollama + smollm2 / phi-3 / qwen2.5)
+- Chunking: 400–600 tokenia, overlap 50–100
+
+### Esimerkkikysymyksiä, joihin järjestelmän pitäisi osata vastata
+- ”Mitä eroa on AFib- ja SR-signaalin HRV-piirteissä tässä datasetissä?”
+- ”Miten RMSSD ja pNN50 käyttäytyvät eteisvärinässä?”
+- ”Mitä Apple Watch -datasta voidaan päätellä, jos resting HR on korkea ja HRV matala?”
+- ”Tiivistä AFib-detection -projektin tärkeimmät löydökset.”
+
+### Miksi tämä on hyvä portfolio-projekti
+- Näyttää, että osaat RAG-arkkitehtuurin (ei vain fine-tuningia)
+- Hyödyntää suoraan aiempia projektejasi (LLM for Apple Health + AFib)
+- Paikallinen → ei API-kustannuksia
+- Helppo laajentaa myöhemmin (hybrid search, re-ranking, agentic RAG)
+
+---
+
+Haluatko, että teen valmiin projektirakenteen + `ingest.py` + `rag_chain.py` -pohjat + selkeän README:n, vai haluatko ensin tarkentaa domainia (pelkkä EKG/AFib vs. laajemmin kaikki biosignaaliprojektit)?
+
+2. RAG Apple Health -projektiinKansio: LLM-for-Apple-Health-RAG/TextLLM-for-Apple-Health-RAG/
+├── knowledge/                 # valmiit knowledge-tiedostot
+│   ├── hrv_basics.txt
+│   ├── afib_ecg.txt
+│   └── cardio_metrics.txt
+├── rag/
+│   ├── vectorstore.py         # ChromaDB
+│   ├── ingest.py              # chunk + embed
+│   └── rag_chain.py           # retrieve + prompt
+├── rag_integration_notes.md   # tarkat muutokset health.py:hyn
+└── README.mdKäyttö:
+Kopioi rag/ ja knowledge/ alkuperäiseen LLM-for-Apple-Health -repoon.
+pip install chromadb
+python -m rag.ingest
+Lisää health.py:hyn --rag -lippu (ohjeet tiedostossa rag_integration_notes.md)
+Aja: python health.py cardio --chat --rag
+Agentti hakee nyt relevantit kappaleet HRV:stä, AFib:stä ja mittareista ennen kuin vastaa Ollama-mallilla.
+
+- myös tehokkaampi llm
+- liitä myös azure, gcp, amazon ym alusta
