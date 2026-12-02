@@ -150,3 +150,4 @@ Agentti hakee nyt relevantit kappaleet HRV:stä, AFib:stä ja mittareista ennen 
 
 - myös tehokkaampi llm
 - liitä myös azure, gcp, amazon ym alusta
+- lisää SQL
