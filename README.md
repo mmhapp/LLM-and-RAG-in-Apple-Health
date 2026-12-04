@@ -148,6 +148,8 @@ Lisää health.py:hyn --rag -lippu (ohjeet tiedostossa rag_integration_notes.md)
 Aja: python health.py cardio --chat --rag
 Agentti hakee nyt relevantit kappaleet HRV:stä, AFib:stä ja mittareista ennen kuin vastaa Ollama-mallilla.
 
-- myös tehokkaampi llm
-- liitä myös azure, gcp, amazon ym alusta
-- lisää SQL
+! Notes
+- Tehokkaampi llm
+- Lisää SQL
+- Lisää RAG
+- Lisää vector database
