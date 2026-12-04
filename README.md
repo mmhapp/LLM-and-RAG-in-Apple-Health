@@ -71,10 +71,6 @@ Health Agent/
 [ Outputs & Report ] ◄─────────────────────────────────────────────────────────────────────┘
 ```
 
-!!!
-
-Lisäys: RAG, Vector Database, Deployment, Shipping
-
 **Uusi projekti: RAG + Vector Database**
 
 Koska Docker on jo tehty ML in Medical Imaging -projektiin, vaihdetaan Deployment-ideasta RAG-projektiin. Tämä on sopivan kokoinen, moderni ja täydentää erinomaisesti olemassa olevaa **LLM for Apple Health** -projektia.
@@ -148,8 +144,6 @@ Lisää health.py:hyn --rag -lippu (ohjeet tiedostossa rag_integration_notes.md)
 Aja: python health.py cardio --chat --rag
 Agentti hakee nyt relevantit kappaleet HRV:stä, AFib:stä ja mittareista ennen kuin vastaa Ollama-mallilla.
 
-! Notes
-- Tehokkaampi llm
-- Lisää SQL
-- Lisää RAG
-- Lisää vector database
+! Lisäys: RAG, Vector Database, Deployment, Shipping
+
+! Notes: Tehokkaampi llm, Lisää SQL, Lisää RAG, Lisää vector database
