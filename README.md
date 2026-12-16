@@ -2,6 +2,8 @@
 
 This program analyzes Apple Watch ECG exports and daily health measurements. Python calculates metrics and anomalies locally. An optional local language model summarizes the results. In RAG mode the model also receives related local background documents. The program does not make diagnoses.
 
+The Python system analyzes Apple Health cardiac data. ETL pipeline (`health.py`) extracts and transforms structured measurements, loads them into a local SQLite database, and calculates summaries. RAG (`rag.py`) retrieves relevant background from documents in (`knowledge/`), which describe health metrics, ECG analysis, and their limitations. It also connects to Chroma, which stores the documents’ vector index. LangChain passes the retrieved context, SQL summaries, and the user’s question to a local Ollama language model, which generates the response. (`requirements.txt`) lists the Python dependencies.
+
 ---
 
 ## Installations
